@@ -1,0 +1,1361 @@
+/* ==========================================================================
+   DISEÑO Y ESTILOS: EL MUNDO MÁGICO DE LOS NÚMEROS
+   ========================================================================== */
+
+/* Variables del Sistema de Diseño */
+:root {
+  /* Paleta de Colores Mágicos */
+  --color-primary: #8b5cf6;       /* Violeta */
+  --color-secondary: #06b6d4;     /* Turquesa */
+  --color-accent: #f59e0b;        /* Amarillo/Naranja */
+  --color-success: #10b981;       /* Verde */
+  --color-error: #ef4444;         /* Rojo */
+  --color-background: #eef2f6;
+  --color-dark: #1e1b4b;          /* Azul Oscuro profundo */
+  --color-light: #ffffff;
+  
+  /* Fuentes */
+  --font-fun: 'Fredoka', 'Outfit', system-ui, -apple-system, sans-serif;
+  
+  /* Sombras Infantiles (3D y Suaves) */
+  --shadow-flat: 0 4px 0px rgba(0, 0, 0, 0.15);
+  --shadow-3d-orange: 0 8px 0px #c2410c;
+  --shadow-3d-purple: 0 8px 0px #6d28d9;
+  --shadow-3d-green: 0 8px 0px #047857;
+  --shadow-3d-cyan: 0 8px 0px #0e7490;
+  --shadow-glow: 0 0 20px rgba(245, 158, 11, 0.4);
+  
+  /* Bordes */
+  --border-radius-lg: 24px;
+  --border-radius-md: 16px;
+  --border-radius-sm: 12px;
+}
+
+/* Reset y Estilos Globales */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+body {
+  font-family: var(--font-fun);
+  background: radial-gradient(circle, #cffafe 0%, #ede9fe 100%);
+  color: var(--color-dark);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow-x: hidden;
+  padding: 10px;
+}
+
+/* Contenedor Principal del Juego */
+#game-container {
+  width: 100%;
+  max-width: 1024px;
+  background: var(--color-light);
+  border-radius: var(--border-radius-lg);
+  box-shadow: 0 20px 40px rgba(79, 70, 229, 0.15);
+  border: 8px solid #cbd5e1;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+/* ENCABEZADO DEL JUEGO */
+.game-header {
+  background: #ffffff;
+  border-bottom: 6px solid #e2e8f0;
+  padding: 12px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.logo-area {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.magic-stars {
+  font-size: 24px;
+  animation: float 2s ease-in-out infinite;
+}
+
+.game-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--color-primary);
+  text-shadow: 1px 1px 0px #ddd;
+}
+
+/* Indicadores de Recompensas */
+.header-stats {
+  display: flex;
+  gap: 12px;
+}
+
+.stat-badge {
+  background: #f8fafc;
+  border: 3px solid #e2e8f0;
+  border-radius: var(--border-radius-sm);
+  padding: 6px 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+  font-size: 18px;
+  box-shadow: var(--shadow-flat);
+}
+
+.stars-badge { border-color: #fef08a; background: #fffbeb; color: #b45309; }
+.keys-badge { border-color: #fed7aa; background: #fff7ed; color: #c2410c; }
+.medals-badge { border-color: #fbcfe8; background: #fdf2f8; color: #be185d; }
+
+.stat-icon {
+  font-size: 20px;
+}
+
+/* Controles */
+.header-controls {
+  display: flex;
+  gap: 8px;
+}
+
+.bubble-btn {
+  background: #f1f5f9;
+  border: 3px solid #cbd5e1;
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 20px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 0 #cbd5e1;
+}
+
+.bubble-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 #cbd5e1;
+}
+
+.bubble-btn:active {
+  transform: translateY(4px);
+  box-shadow: none;
+}
+
+/* PANTALLAS */
+.screen {
+  display: none;
+  min-height: 500px;
+  padding: 24px;
+  position: relative;
+}
+
+.screen.active {
+  display: block;
+}
+
+/* Pantalla de Bienvenida */
+#screen-welcome {
+  text-align: center;
+  background: linear-gradient(135deg, #e0f2fe 0%, #faf5ff 100%);
+  padding: 40px 20px;
+}
+
+.magic-portal-wrapper {
+  margin-bottom: 20px;
+}
+
+.magic-portal {
+  display: inline-block;
+  background: radial-gradient(circle, rgba(167, 139, 250, 0.4) 0%, rgba(167, 139, 250, 0) 70%);
+  padding: 20px;
+  border-radius: 50%;
+}
+
+.welcome-title {
+  font-size: 36px;
+  font-weight: 900;
+  margin-bottom: 12px;
+}
+
+.welcome-text {
+  font-size: 18px;
+  color: #4b5563;
+  margin-bottom: 24px;
+}
+
+.input-container {
+  max-width: 320px;
+  margin: 0 auto 24px auto;
+}
+
+#player-name {
+  width: 100%;
+  padding: 14px 20px;
+  font-size: 20px;
+  font-family: var(--font-fun);
+  border: 4px solid var(--color-primary);
+  border-radius: var(--border-radius-md);
+  text-align: center;
+  font-weight: 700;
+  color: var(--color-dark);
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.06);
+}
+
+#player-name:focus {
+  outline: none;
+  border-color: var(--color-secondary);
+}
+
+.btn-giant {
+  background: var(--color-accent);
+  color: #ffffff;
+  border: none;
+  border-radius: 50px;
+  font-family: var(--font-fun);
+  font-size: 24px;
+  font-weight: 900;
+  padding: 16px 48px;
+  cursor: pointer;
+  box-shadow: var(--shadow-3d-orange);
+  transition: all 0.1s ease;
+}
+
+.btn-giant:active {
+  transform: translateY(8px);
+  box-shadow: none;
+}
+
+/* PANTALLA DE JUEGO & PROGRESO */
+.level-progress-map {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 20px;
+  padding: 10px;
+  background: #f8fafc;
+  border-radius: var(--border-radius-md);
+  border: 3px solid #e2e8f0;
+}
+
+.level-node {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 20px;
+  font-weight: 900;
+  color: #fff;
+  border: 4px solid #fff;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  transition: all 0.3s ease;
+}
+
+.level-node.locked {
+  background: #94a3b8;
+  cursor: not-allowed;
+  transform: scale(0.9);
+}
+
+.level-node.active {
+  background: var(--color-primary);
+  transform: scale(1.15);
+  box-shadow: 0 0 15px var(--color-primary);
+}
+
+.level-node.completed {
+  background: var(--color-success);
+  cursor: pointer;
+}
+
+.level-line {
+  height: 8px;
+  flex-grow: 1;
+  max-width: 60px;
+  background: #cbd5e1;
+  transition: all 0.3s ease;
+}
+
+.level-line.completed {
+  background: var(--color-success);
+}
+
+/* Ayudante y globo de diálogo */
+.character-helper-bar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.helper-avatar-container {
+  width: 80px;
+  height: 80px;
+  flex-shrink: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #f3e8ff;
+  border-radius: 50%;
+  border: 3px solid var(--color-primary);
+}
+
+.speech-bubble {
+  background: #ffffff;
+  border: 3px solid #cbd5e1;
+  border-radius: var(--border-radius-md);
+  padding: 12px 18px;
+  position: relative;
+  flex-grow: 1;
+  box-shadow: var(--shadow-flat);
+}
+
+.speech-bubble::before {
+  content: '';
+  position: absolute;
+  left: -15px;
+  top: 50%;
+  transform: translateY(-50%);
+  border-width: 8px 8px 8px 0;
+  border-style: solid;
+  border-color: transparent #cbd5e1 transparent transparent;
+}
+
+.speech-bubble::after {
+  content: '';
+  position: absolute;
+  left: -11px;
+  top: 50%;
+  transform: translateY(-50%);
+  border-width: 7px 7px 7px 0;
+  border-style: solid;
+  border-color: transparent #ffffff transparent transparent;
+}
+
+#helper-instruction {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--color-dark);
+}
+
+/* ÁREAS DE TEMAS DE NIVELES */
+#level-container {
+  border-radius: var(--border-radius-lg);
+  border: 6px solid #e2e8f0;
+  padding: 24px;
+  min-height: 380px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  transition: all 0.5s ease;
+}
+
+/* Fondos Temáticos */
+.level-theme-bosque {
+  background: linear-gradient(135deg, #dcfce7 0%, #bbf7d0 100%);
+  border-color: #22c55e !important;
+}
+
+.level-theme-puente {
+  background: linear-gradient(135deg, #e0f7fa 0%, #b2ebf2 100%);
+  border-color: #06b6d4 !important;
+}
+
+.level-theme-escalera {
+  background: linear-gradient(135deg, #faf5ff 0%, #f3e8ff 100%);
+  border-color: #a855f7 !important;
+}
+
+.level-theme-cueva {
+  background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+  border-color: #f59e0b !important;
+}
+
+.level-theme-estrellas {
+  background: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%);
+  border-color: #6366f1 !important;
+  color: #fff;
+}
+
+/* Vistas de Niveles */
+.level-view {
+  display: none;
+  width: 100%;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.level-view.active {
+  display: flex;
+}
+
+/* NIVEL 1: El Bosque del Conteo */
+.objects-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  min-height: 120px;
+  width: 100%;
+}
+
+.magic-object {
+  width: 65px;
+  height: 65px;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.magic-object.clicked {
+  transform: scale(1.3) rotate(15deg);
+  filter: drop-shadow(0 0 8px rgba(250, 204, 21, 0.8));
+}
+
+.options-container {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+
+.btn-option {
+  background: var(--color-light);
+  border: 4px solid var(--color-primary);
+  font-family: var(--font-fun);
+  font-size: 32px;
+  font-weight: 900;
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: 0 6px 0 var(--color-primary);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: all 0.1s ease;
+}
+
+.btn-option:hover {
+  background: #f5f3ff;
+}
+
+.btn-option.selected {
+  background: var(--color-primary);
+  color: white;
+  transform: translateY(4px);
+  box-shadow: none;
+}
+
+/* NIVEL 2: El Puente de los Números */
+.bridge-workspace {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+
+.bridge-visual {
+  width: 100%;
+  max-width: 600px;
+  background: rgba(255, 255, 255, 0.7);
+  border: 4px dashed var(--color-secondary);
+  border-radius: var(--border-radius-md);
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.bridge-items {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.bridge-slot-target {
+  width: 120px;
+  height: 120px;
+  border: 4px dashed #64748b;
+  background: rgba(241, 245, 249, 0.8);
+  border-radius: var(--border-radius-md);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 700;
+  color: #64748b;
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.bridge-slot-target.dragover {
+  background: #ecfeff;
+  border-color: var(--color-secondary);
+  transform: scale(1.05);
+}
+
+.draggable-numbers-container {
+  display: flex;
+  gap: 16px;
+}
+
+.draggable-number {
+  background: #ffffff;
+  border: 4px solid var(--color-secondary);
+  border-radius: var(--border-radius-md);
+  width: 65px;
+  height: 65px;
+  font-size: 32px;
+  font-weight: 900;
+  color: var(--color-secondary);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: grab;
+  box-shadow: 0 6px 0 var(--color-secondary);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.draggable-number:active {
+  cursor: grabbing;
+}
+
+.draggable-number.placed {
+  width: 100%;
+  height: 100%;
+  border-radius: var(--border-radius-sm);
+  box-shadow: none;
+  cursor: default;
+}
+
+/* NIVEL 3: La Escalera Encantada */
+.stairs-workspace {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  gap: 20px;
+}
+
+.stairs-grid {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 12px;
+  height: 220px;
+  width: 100%;
+  max-width: 500px;
+  padding: 10px;
+}
+
+.stair-step {
+  flex-grow: 1;
+  background: #a855f7;
+  border: 3px solid #7e22ce;
+  border-top-left-radius: var(--border-radius-sm);
+  border-top-right-radius: var(--border-radius-sm);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 4px;
+  position: relative;
+  box-shadow: inset 0 4px 6px rgba(255,255,255,0.4);
+}
+
+.stair-step.step-1 { height: 20%; }
+.stair-step.step-2 { height: 40%; }
+.stair-step.step-3 { height: 60%; }
+.stair-step.step-4 { height: 80%; }
+.stair-step.step-5 { height: 100%; }
+
+.step-slot {
+  width: 48px;
+  height: 48px;
+  background: rgba(255, 255, 255, 0.4);
+  border: 3px dashed #ffffff;
+  border-radius: var(--border-radius-sm);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 22px;
+  font-weight: 900;
+  color: #fff;
+  transition: all 0.2s ease;
+}
+
+.step-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: #fff;
+  background: rgba(0,0,0,0.3);
+  padding: 2px 6px;
+  border-radius: 8px;
+}
+
+.stairs-options {
+  display: flex;
+  gap: 12px;
+}
+
+.stairs-number-tile {
+  background: #ffffff;
+  border: 4px solid #a855f7;
+  color: #a855f7;
+  width: 54px;
+  height: 54px;
+  border-radius: var(--border-radius-sm);
+  font-size: 26px;
+  font-weight: 900;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: grab;
+  box-shadow: 0 4px 0 #a855f7;
+}
+
+/* NIVEL 4: La Cueva del Número Perdido */
+.sequence-workspace {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  width: 100%;
+}
+
+.sequence-display {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.sequence-item {
+  width: 70px;
+  height: 70px;
+  background: #ffffff;
+  border: 4px solid var(--color-accent);
+  border-radius: var(--border-radius-md);
+  font-size: 28px;
+  font-weight: 900;
+  color: var(--color-accent);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: var(--shadow-flat);
+}
+
+.sequence-arrow {
+  font-size: 24px;
+  color: var(--color-accent);
+  animation: pulse 1.5s infinite;
+}
+
+.sequence-item.missing {
+  border: 4px dashed #64748b;
+  background: rgba(241, 245, 249, 0.4);
+  color: transparent;
+}
+
+.sequence-item.filled {
+  background: var(--color-accent);
+  color: white;
+  border-color: #ea580c;
+  animation: bounce-once 0.5s ease-out;
+}
+
+/* NIVEL 5: El Reino de las Estrellas */
+.comparison-workspace {
+  width: 100%;
+}
+
+.comparison-cards {
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  gap: 20px;
+  flex-wrap: wrap;
+  width: 100%;
+}
+
+.comp-card {
+  flex: 1;
+  min-width: 250px;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(10px);
+  border: 4px solid #818cf8;
+  border-radius: var(--border-radius-lg);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.comp-card h3 {
+  font-size: 18px;
+  color: #cbd5e1;
+}
+
+.comp-items-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(40px, 1fr));
+  gap: 10px;
+  width: 100%;
+  min-height: 120px;
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: var(--border-radius-md);
+  padding: 12px;
+}
+
+.comp-star {
+  width: 35px;
+  height: 35px;
+  margin: auto;
+  filter: drop-shadow(0 0 4px #facc15);
+}
+
+.comp-middle-actions {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 16px;
+}
+
+.btn-compare {
+  background: #ffffff;
+  border: 4px solid #6366f1;
+  color: #4f46e5;
+  padding: 12px 20px;
+  border-radius: var(--border-radius-md);
+  font-size: 16px;
+  font-weight: 700;
+  font-family: var(--font-fun);
+  width: 180px;
+  height: auto;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: 0 6px 0 #4f46e5;
+  transition: all 0.1s;
+}
+
+.btn-compare.selected {
+  background: #4f46e5;
+  color: #fff;
+  transform: translateY(4px);
+  box-shadow: none;
+}
+
+.comp-symbol {
+  font-size: 24px;
+  font-weight: 900;
+  margin-bottom: 4px;
+}
+
+.comp-text {
+  font-size: 13px;
+}
+
+/* PIE DE PÁGINA DEL NIVEL */
+.level-footer {
+  display: flex;
+  justify-content: center;
+  margin-top: 24px;
+}
+
+.btn-action {
+  font-family: var(--font-fun);
+  font-size: 22px;
+  font-weight: 900;
+  padding: 14px 36px;
+  border-radius: 50px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.1s ease;
+}
+
+.check-btn {
+  background: var(--color-success);
+  color: white;
+  box-shadow: var(--shadow-3d-green);
+}
+
+.check-btn:active {
+  transform: translateY(6px);
+  box-shadow: none;
+}
+
+.next-btn {
+  background: var(--color-accent);
+  color: white;
+  box-shadow: var(--shadow-3d-orange);
+}
+
+.next-btn:active {
+  transform: translateY(6px);
+  box-shadow: none;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* CELEBRACIÓN FINAL */
+#screen-celebration {
+  text-align: center;
+  background: linear-gradient(135deg, #1e1b4b 0%, #311b92 100%);
+  color: #fff;
+  padding: 40px 20px;
+}
+
+.giant-emoji {
+  font-size: 64px;
+  display: inline-block;
+}
+
+.celebration-title {
+  font-size: 32px;
+  font-weight: 900;
+  margin-bottom: 12px;
+}
+
+.celebration-text {
+  font-size: 18px;
+  color: #cbd5e1;
+  margin-bottom: 24px;
+}
+
+.diploma-preview-container {
+  margin: 0 auto 30px auto;
+  border: 6px solid #facc15;
+  border-radius: var(--border-radius-md);
+  max-width: 600px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+#diploma-canvas {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.celebration-actions {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.print-btn {
+  background: var(--color-success);
+  color: white;
+  box-shadow: var(--shadow-3d-green);
+}
+
+.replay-btn {
+  background: var(--color-secondary);
+  color: white;
+  box-shadow: var(--shadow-3d-cyan);
+}
+
+/* MODAL PEDAGÓGICO */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(4px);
+  justify-content: center;
+  align-items: center;
+  padding: 16px;
+}
+
+.modal.active {
+  display: flex;
+}
+
+.modal-content {
+  background-color: #ffffff;
+  border-radius: var(--border-radius-lg);
+  width: 100%;
+  max-width: 650px;
+  padding: 24px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+  position: relative;
+  border: 6px solid var(--color-primary);
+  display: flex;
+  flex-direction: column;
+  max-height: 85vh;
+}
+
+.modal-close-btn {
+  position: absolute;
+  top: 14px;
+  right: 20px;
+  font-size: 32px;
+  font-weight: bold;
+  color: #64748b;
+  cursor: pointer;
+}
+
+.modal-close-btn:hover {
+  color: var(--color-error);
+}
+
+.modal-content h2 {
+  font-size: 24px;
+  color: var(--color-primary);
+  margin-bottom: 16px;
+}
+
+.modal-body-scroll {
+  overflow-y: auto;
+  padding-right: 8px;
+  text-align: left;
+}
+
+.modal-body-scroll h3 {
+  font-size: 16px;
+  color: var(--color-secondary);
+  margin-top: 16px;
+  margin-bottom: 8px;
+}
+
+.modal-body-scroll p, .modal-body-scroll li {
+  font-size: 14px;
+  line-height: 1.5;
+  color: #334155;
+  margin-bottom: 8px;
+}
+
+.modal-body-scroll ul, .modal-body-scroll ol {
+  margin-left: 20px;
+  margin-bottom: 12px;
+}
+
+.modal-body-scroll hr {
+  margin: 16px 0;
+  border: 0;
+  border-top: 2px solid #e2e8f0;
+}
+
+/* Confetti Canvas */
+#confetti-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 999;
+  pointer-events: none;
+  display: none;
+}
+
+/* ANIMACIONES */
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0px); }
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+
+@keyframes bounce-once {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+}
+
+.float-animation {
+  animation: float 3s ease-in-out infinite;
+}
+
+.pulse-animation {
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.bounce-animation {
+  animation: float 2.5s ease-in-out infinite alternate;
+}
+
+/* Estilo para Texto Gradiente/Arcoíris */
+.text-rainbow-animation {
+  background: linear-gradient(to right, #ea580c, #eab308, #10b981, #06b6d4, #8b5cf6, #ec4899);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-size: 400% 400%;
+  animation: rainbow-text 8s ease infinite;
+}
+
+@keyframes rainbow-text {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Indicador de Sub-desafíos */
+.sub-challenges-bar {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.sub-challenge-text {
+  font-weight: 700;
+  font-size: 16px;
+  color: var(--color-dark);
+}
+
+.sub-challenge-dot {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #cbd5e1;
+  border: 2px solid #94a3b8;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 14px;
+  font-weight: 700;
+  color: #64748b;
+  transition: all 0.3s ease;
+}
+
+.sub-challenge-dot.active {
+  background: var(--color-accent);
+  border-color: #d97706;
+  color: white;
+  transform: scale(1.15);
+  box-shadow: 0 0 8px rgba(245, 158, 11, 0.6);
+}
+
+.sub-challenge-dot.completed {
+  background: var(--color-success);
+  border-color: #059669;
+  color: white;
+}
+
+/* Estilos para el Nivel 5 modificado */
+.comp-slot-target {
+  width: 100%;
+  max-width: 220px;
+  height: 60px;
+  border: 3px dashed #818cf8;
+  border-radius: var(--border-radius-md);
+  margin-top: 12px;
+  background: rgba(255,255,255,0.15);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: 700;
+  color: #c7d2fe;
+  transition: all 0.2s ease;
+}
+
+.comp-slot-target.dragover {
+  background: rgba(129, 140, 248, 0.4);
+  border-color: #ffffff;
+  transform: scale(1.05);
+}
+
+.draggable-labels-container {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+
+.draggable-comp-label {
+  background: #ffffff;
+  border: 3px solid #6366f1;
+  color: #4f46e5;
+  border-radius: var(--border-radius-sm);
+  padding: 10px 18px;
+  font-weight: 900;
+  font-size: 16px;
+  cursor: grab;
+  box-shadow: 0 4px 0 #4f46e5;
+  transition: all 0.1s ease;
+}
+
+.draggable-comp-label:active {
+  cursor: grabbing;
+}
+
+.draggable-comp-label.placed {
+  width: 100%;
+  height: 100%;
+  border: none;
+  background: #4f46e5;
+  color: white;
+  box-shadow: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: var(--border-radius-sm);
+  font-size: 18px;
+}
+
+.drag-instruction-text, .fixed-instruction-text {
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 6px;
+  color: #a5b4fc;
+}
+
+.fixed-equal-container {
+  margin-top: 16px;
+  border-top: 2px dashed rgba(255,255,255,0.2);
+  padding-top: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Ficha de Evaluación */
+.evaluation-sheet-container {
+  max-width: 700px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.eval-sheet-title {
+  font-size: 28px;
+  font-weight: 900;
+  color: var(--color-primary);
+  margin-bottom: 6px;
+}
+
+.eval-sheet-subtitle {
+  font-size: 15px;
+  color: #64748b;
+  margin-bottom: 24px;
+}
+
+.evaluation-card-printable {
+  background: #ffffff;
+  border: 4px solid var(--color-primary);
+  border-radius: var(--border-radius-md);
+  padding: 30px;
+  text-align: left;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+  margin-bottom: 24px;
+}
+
+.eval-header-print {
+  border-bottom: 3px double var(--color-primary);
+  padding-bottom: 12px;
+  margin-bottom: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.eval-header-print h3 {
+  font-size: 20px;
+  color: var(--color-dark);
+}
+
+.eval-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.eval-field-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 16px;
+}
+
+.underline-print {
+  border-bottom: 2px solid #94a3b8;
+  padding-bottom: 2px;
+  flex-grow: 1;
+  font-weight: 700;
+  color: var(--color-dark);
+}
+
+.no-border-print-input {
+  border: none;
+  border-bottom: 2px dashed #94a3b8;
+  font-family: var(--font-fun);
+  font-size: 16px;
+  padding: 2px 8px;
+  flex-grow: 1;
+  color: var(--color-dark);
+}
+
+.no-border-print-input:focus {
+  outline: none;
+  border-bottom-color: var(--color-primary);
+}
+
+.evaluation-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 20px;
+}
+
+.evaluation-table th, .evaluation-table td {
+  border: 2px solid #cbd5e1;
+  padding: 10px 14px;
+  text-align: left;
+  font-size: 14px;
+}
+
+.evaluation-table th {
+  background: #f8fafc;
+  color: var(--color-dark);
+  font-weight: 700;
+}
+
+.eval-rating-value {
+  font-weight: 900;
+  font-size: 15px;
+  padding: 4px 10px;
+  border-radius: 20px;
+  display: inline-block;
+}
+
+.eval-observations {
+  margin-top: 20px;
+}
+
+.eval-observations label {
+  display: block;
+  font-size: 15px;
+  margin-bottom: 6px;
+}
+
+#eval-observations-textarea {
+  width: 100%;
+  border: 2px solid #cbd5e1;
+  border-radius: var(--border-radius-sm);
+  padding: 12px;
+  font-family: var(--font-fun);
+  font-size: 14px;
+  resize: vertical;
+}
+
+.print-signature-area {
+  margin-top: 40px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.signature-line {
+  text-align: center;
+  width: 250px;
+}
+
+.signature-line p {
+  margin-top: 4px;
+  font-size: 14px;
+}
+
+.eval-rubric-legend {
+  font-size: 12px;
+  color: #64748b;
+  margin-bottom: 12px;
+}
+
+/* Estilos de impresión específicos */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #evaluation-printable-area, #evaluation-printable-area * {
+    visibility: visible;
+  }
+  #evaluation-printable-area {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    border: none;
+    box-shadow: none;
+    padding: 0;
+  }
+  #eval-observations-textarea {
+    border: none;
+    border-bottom: 1px solid #000;
+  }
+}
+
+/* MEDIA QUERIES RESPONSIVAS */
+@media (max-width: 768px) {
+  .game-title {
+    font-size: 18px;
+  }
+  
+  .welcome-title {
+    font-size: 28px;
+  }
+  
+  .btn-giant {
+    font-size: 20px;
+    padding: 12px 36px;
+  }
+
+  .draggable-number {
+    width: 50px;
+    height: 50px;
+    font-size: 24px;
+  }
+
+  .btn-option {
+    width: 60px;
+    height: 60px;
+    font-size: 26px;
+  }
+  
+  .comparison-cards {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .comp-middle-actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}

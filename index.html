@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>El Mundo Mágico de los Números</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Fuentes divertidas y legibles para niños -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=Outfit:wght@400;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Elemento para reproducir sonido de fondo o efectos -->
+  <div id="game-container">
+    
+    <!-- Encabezado del Juego -->
+    <header class="game-header">
+      <div class="logo-area">
+        <span class="magic-stars">✨</span>
+        <h1 class="game-title">El Mundo Mágico de los Números</h1>
+      </div>
+      
+      <!-- Indicador de Progreso y Recompensas -->
+      <div class="header-stats">
+        <div class="stat-badge stars-badge" title="Estrellas Mágicas">
+          <span class="stat-icon">⭐</span>
+          <span id="stars-count" class="stat-value">0</span>
+        </div>
+        <div class="stat-badge keys-badge" title="Llaves de Oro">
+          <span class="stat-icon">🔑</span>
+          <span id="keys-count" class="stat-value">0</span>
+        </div>
+        <div class="stat-badge medals-badge" title="Medallas de Honor">
+          <span class="stat-icon">🏅</span>
+          <span id="medals-count" class="stat-value">0</span>
+        </div>
+      </div>
+
+      <!-- Controles de Accesibilidad y Audio -->
+      <div class="header-controls">
+        <button id="btn-pedagogy" class="control-btn bubble-btn" title="Información Pedagógica (NEM)">
+          📚
+        </button>
+        <button id="btn-voice-repeat" class="control-btn bubble-btn" title="Repetir Instrucción">
+          🔊
+        </button>
+        <button id="btn-sound-toggle" class="control-btn bubble-btn" title="Activar/Desactivar Sonido">
+          🎵
+        </button>
+      </div>
+    </header>
+
+    <!-- Contenido Principal Dinámico -->
+    <main id="main-content">
+      
+      <!-- PANTALLA DE INICIO (BIENVENIDA) -->
+      <section id="screen-welcome" class="screen active">
+        <div class="welcome-content">
+          <div class="magic-portal-wrapper">
+            <div class="magic-portal">
+              <!-- SVG de Duendecillo / Mago Guía -->
+              <svg class="character-guide bounce-animation" viewBox="0 0 200 200" width="160" height="160">
+                <defs>
+                  <radialGradient id="wizard-hat" cx="50%" cy="30%" r="50%">
+                    <stop offset="0%" stop-color="#a855f7" />
+                    <stop offset="100%" stop-color="#6b21a8" />
+                  </radialGradient>
+                </defs>
+                <!-- Sombrero de mago -->
+                <path d="M50,70 L150,70 L100,10 L50,70 Z" fill="url(#wizard-hat)" stroke="#4c1d95" stroke-width="4" />
+                <path d="M35,70 L165,70 C165,70 150,85 100,85 C50,85 35,70 35,70 Z" fill="#7e22ce" stroke="#4c1d95" stroke-width="4" />
+                <circle cx="100" cy="10" r="10" fill="#facc15" />
+                <!-- Cara -->
+                <circle cx="100" cy="120" r="45" fill="#fed7aa" stroke="#ea580c" stroke-width="4" />
+                <!-- Ojos grandes y amigables -->
+                <circle cx="85" cy="115" r="12" fill="#ffffff" />
+                <circle cx="85" cy="115" r="6" fill="#2563eb" />
+                <circle cx="87" cy="113" r="2.5" fill="#ffffff" />
+                
+                <circle cx="115" cy="115" r="12" fill="#ffffff" />
+                <circle cx="115" cy="115" r="6" fill="#2563eb" />
+                <circle cx="117" cy="113" r="2.5" fill="#ffffff" />
+                <!-- Mejillas rosadas -->
+                <circle cx="70" cy="130" r="6" fill="#f43f5e" opacity="0.6" />
+                <circle cx="130" cy="130" r="6" fill="#f43f5e" opacity="0.6" />
+                <!-- Sonrisa contenta -->
+                <path d="M90,135 Q100,148 110,135" fill="none" stroke="#9a3412" stroke-width="4" stroke-linecap="round" />
+                <!-- Barba graciosa -->
+                <path d="M60,140 Q100,185 140,140 Q100,165 60,140" fill="#f8fafc" stroke="#cbd5e1" stroke-width="3" />
+              </svg>
+            </div>
+          </div>
+
+          <h2 class="welcome-title text-rainbow-animation">¡Hola, Pequeño Explorador!</h2>
+          <p class="welcome-text">Escribe tu nombre para iniciar tu viaje en el <strong>Mundo Mágico de los Números</strong>:</p>
+          
+          <div class="input-container">
+            <input type="text" id="player-name" placeholder="Tu Nombre" maxlength="15" autocomplete="off">
+          </div>
+
+          <button id="btn-start-game" class="btn-giant pulse-animation">
+            ¡JUGAR AHORA! 🚀
+          </button>
+        </div>
+      </section>
+
+      <!-- PANTALLA DE JUEGO (NIVELES) -->
+      <section id="screen-game" class="screen">
+        
+        <!-- Mapa de Niveles o Ruta de Progreso arriba -->
+        <div class="level-progress-map">
+          <div class="level-node active" data-level="1" id="node-1" title="El Bosque del Conteo">1</div>
+          <div class="level-line" id="line-1"></div>
+          <div class="level-node locked" data-level="2" id="node-2" title="El Puente de los Números">2</div>
+          <div class="level-line" id="line-2"></div>
+          <div class="level-node locked" data-level="3" id="node-3" title="La Escalera Encantada">3</div>
+          <div class="level-line" id="line-3"></div>
+          <div class="level-node locked" data-level="4" id="node-4" title="La Cueva del Número Perdido">4</div>
+          <div class="level-line" id="line-4"></div>
+          <div class="level-node locked" data-level="5" id="node-5" title="El Reino de las Estrellas">5</div>
+        </div>
+
+        <!-- Indicador de Sub-desafíos (Retos internos por nivel) -->
+        <div class="sub-challenges-bar" id="sub-challenges-bar">
+          <span class="sub-challenge-text">Reto:</span>
+          <span class="sub-challenge-dot active" id="sub-dot-1">1</span>
+          <span class="sub-challenge-dot" id="sub-dot-2">2</span>
+          <span class="sub-challenge-dot" id="sub-dot-3">3</span>
+        </div>
+
+        <!-- Personaje Guía del Nivel y su Globo de Diálogo -->
+        <div class="character-helper-bar">
+          <div class="helper-avatar-container" id="helper-avatar">
+            <!-- Cargado dinámicamente con SVG según el nivel -->
+          </div>
+          <div class="speech-bubble">
+            <p id="helper-instruction">¡Cargando instrucciones mágicas para ti!</p>
+          </div>
+        </div>
+
+        <!-- Área de Juego Específica de Nivel -->
+        <div id="level-container" class="level-theme-bosque">
+          
+          <!-- NIVEL 1: El Bosque del Conteo -->
+          <div id="level-1-view" class="level-view active">
+            <div class="objects-container" id="l1-objects">
+              <!-- Espacio para renderizar flores, hongos u objetos mágicos para contar -->
+            </div>
+            <div class="options-container" id="l1-options">
+              <!-- Botones gigantes con opciones de números -->
+            </div>
+          </div>
+
+          <!-- NIVEL 2: El Puente de los Números -->
+          <div id="level-2-view" class="level-view">
+            <div class="bridge-workspace">
+              <div class="bridge-visual">
+                <div class="bridge-slot-target" id="l2-target-slot">
+                  <div class="slot-label">Arrastra el número aquí</div>
+                </div>
+                <div class="bridge-items" id="l2-items">
+                  <!-- Objetos en el puente -->
+                </div>
+              </div>
+              <div class="draggable-numbers-container" id="l2-draggables">
+                <!-- Números que se pueden arrastrar -->
+              </div>
+            </div>
+          </div>
+
+          <!-- NIVEL 3: La Escalera Encantada -->
+          <div id="level-3-view" class="level-view">
+            <div class="stairs-workspace">
+              <div class="stairs-grid" id="l3-stairs">
+                <!-- Peldaños de la escalera con ranuras -->
+              </div>
+              <div class="stairs-options" id="l3-options">
+                <!-- Números desordenados para colocar -->
+              </div>
+            </div>
+          </div>
+
+          <!-- NIVEL 4: La Cueva del Número Perdido -->
+          <div id="level-4-view" class="level-view">
+            <div class="sequence-workspace">
+              <div class="sequence-display" id="l4-sequence">
+                <!-- Serie de vagones u hongos. Ej: [1] -> [2] -> [?] -> [4] -> [5] -->
+              </div>
+              <div class="options-container" id="l4-options">
+                <!-- Números alternativos para completar la serie -->
+              </div>
+            </div>
+          </div>
+
+          <!-- NIVEL 5: El Reino de las Estrellas -->
+          <div id="level-5-view" class="level-view">
+            <div class="comparison-workspace">
+              <div class="comparison-cards">
+                <div class="comp-card" id="l5-card-left">
+                  <h3>Colección A</h3>
+                  <div class="comp-items-grid" id="l5-items-left"></div>
+                  <!-- Ranura de arrastre -->
+                  <div class="comp-slot-target" id="l5-slot-left" data-side="left">
+                    <span class="slot-label">Arrastra aquí</span>
+                  </div>
+                </div>
+                
+                <div class="comp-middle-actions" id="l5-actions">
+                  <p class="drag-instruction-text">Arrastra las tarjetas de abajo o toca para colocarlas:</p>
+                  <div class="draggable-labels-container" id="l5-draggables">
+                    <div class="draggable-comp-label" draggable="true" id="label-more" data-val="more">👉 MÁS</div>
+                    <div class="draggable-comp-label" draggable="true" id="label-less" data-val="less">👉 MENOS</div>
+                  </div>
+                  
+                  <div class="fixed-equal-container">
+                    <p class="fixed-instruction-text">Si son iguales, presiona aquí:</p>
+                    <button class="btn-compare bubble-btn" id="btn-compare-equal" data-comparison="equal">
+                      <span class="comp-symbol">⚖️ =</span>
+                      <span class="comp-text">Son IGUALES</span>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="comp-card" id="l5-card-right">
+                  <h3>Colección B</h3>
+                  <div class="comp-items-grid" id="l5-items-right"></div>
+                  <!-- Ranura de arrastre -->
+                  <div class="comp-slot-target" id="l5-slot-right" data-side="right">
+                    <span class="slot-label">Arrastra aquí</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Barra de Control del Nivel (Reiniciar reto, Continuar) -->
+        <div class="level-footer">
+          <button id="btn-check-answer" class="btn-action check-btn">¡Revisar Magia! ✨</button>
+          <button id="btn-next-challenge" class="btn-action next-btn hidden">¡Siguiente Reto! ➡️</button>
+        </div>
+      </section>
+
+      <!-- PANTALLA DE CELEBRACIÓN FINAL -->
+      <section id="screen-celebration" class="screen">
+        <div class="celebration-content">
+          <div class="cup-trophy-wrapper">
+            <span class="giant-emoji pulse-animation">🏆👑✨</span>
+          </div>
+          
+          <h2 class="celebration-title text-rainbow-animation">¡Felicidades, Gran Mago/Maga!</h2>
+          <p class="celebration-text">Has completado todo el recorrido en el <strong>Mundo Mágico de los Números</strong>. ¡Tu magia numérica es asombrosa!</p>
+
+          <!-- Diploma Personalizado Generado -->
+          <div class="diploma-preview-container">
+            <canvas id="diploma-canvas" width="800" height="550"></canvas>
+          </div>
+
+          <div class="celebration-actions">
+            <button id="btn-print-diploma" class="btn-action print-btn">🖨️ Imprimir / Guardar Diploma</button>
+            <button id="btn-go-evaluation" class="btn-action eval-btn">📋 Ficha para Papás</button>
+            <button id="btn-replay" class="btn-action replay-btn">🔄 Volver a Jugar</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- PANTALLA DE EVALUACIÓN PARA PADRES -->
+      <section id="screen-evaluation" class="screen">
+        <div class="evaluation-sheet-container">
+          <h2 class="eval-sheet-title">Ficha de Evaluación para Padres de Familia</h2>
+          <p class="eval-sheet-subtitle">Por favor complete los campos y presione imprimir para entregarla al docente.</p>
+          
+          <div id="evaluation-printable-area" class="evaluation-card-printable">
+            <div class="eval-header-print">
+              <h3>Ficha de Evaluación del Desempeño del Alumno</h3>
+              <p><strong>Proyecto:</strong> El Mundo Mágico de los Números</p>
+              <p><strong>Fecha:</strong> <span id="eval-date-display">--/--/----</span></p>
+            </div>
+            
+            <div class="eval-fields">
+              <div class="eval-field-row">
+                <label><strong>Nombre del Alumno:</strong></label>
+                <span id="eval-student-name" class="underline-print">_______________</span>
+              </div>
+              <div class="eval-field-row">
+                <label><strong>Nombre del Padre, Madre o Tutor:</strong></label>
+                <input type="text" id="eval-tutor-name" placeholder="Escribe tu nombre completo" class="no-border-print-input">
+              </div>
+            </div>
+            
+            <table class="evaluation-table">
+              <thead>
+                <tr>
+                  <th style="width: 60%">Nivel del Juego</th>
+                  <th style="width: 40%">Desempeño Obtenido</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Nivel 1: Selecciona el número correcto</strong><br><small>(Asociación cantidad-grafía 1 al 15)</small></td>
+                  <td><span id="eval-rating-l1" class="eval-rating-value">Calculando...</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Nivel 2: Contar cristales</strong><br><small>(Conteo de gemas 1 al 15)</small></td>
+                  <td><span id="eval-rating-l2" class="eval-rating-value">Calculando...</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Nivel 3: Ordena la escalera mágica</strong><br><small>(Secuenciación y orden del 1 al 15)</small></td>
+                  <td><span id="eval-rating-l3" class="eval-rating-value">Calculando...</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Nivel 4: Completa la secuencia</strong><br><small>(Identificación de número faltante del 1 al 15)</small></td>
+                  <td><span id="eval-rating-l4" class="eval-rating-value">Calculando...</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Nivel 5: ¿Dónde hay más, menos o igual?</strong><br><small>(Comparación activa de colecciones)</small></td>
+                  <td><span id="eval-rating-l5" class="eval-rating-value">Calculando...</span></td>
+                </tr>
+              </tbody>
+            </table>
+
+            <div class="eval-rubric-legend">
+              <p><strong>Escala de Valoración:</strong> 
+                <span>🔴 Requiere apoyo (0 retos)</span> | 
+                <span>🟡 Bien (1 reto)</span> | 
+                <span>🟢 Muy bien (2 retos)</span> | 
+                <span>⭐ Satisfactorio (3 retos)</span>
+              </p>
+            </div>
+            
+            <div class="eval-observations">
+              <label><strong>Observaciones y comentarios del tutor:</strong></label>
+              <textarea id="eval-observations-textarea" placeholder="Describa aquí: Fortalezas observadas, dificultades encontradas, nivel de autonomía de su hijo y aspectos que considera necesario seguir reforzando en casa..." rows="6"></textarea>
+            </div>
+            
+            <div class="print-signature-area">
+              <div class="signature-line">
+                <p>_____________________________________</p>
+                <p>Firma del Padre, Madre o Tutor</p>
+              </div>
+            </div>
+          </div>
+          
+          <div class="evaluation-actions">
+            <button id="btn-print-eval" class="btn-action print-btn">🖨️ Imprimir Ficha de Evaluación</button>
+            <button id="btn-replay-from-eval" class="btn-action replay-btn">🔄 Volver a Jugar</button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Canvas para efecto de confeti de victoria -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- MODAL PEDAGÓGICO (NUEVA ESCUELA MEXICANA) -->
+    <div id="pedagogy-modal" class="modal">
+      <div class="modal-content">
+        <span class="modal-close-btn">&times;</span>
+        <h2>Fundamentación Pedagógica</h2>
+        <div class="modal-body-scroll">
+          <p><strong>El Mundo Mágico de los Números</strong> es un videojuego educativo interactivo diseñado bajo los lineamientos pedagógicos de la <strong>Nueva Escuela Mexicana (NEM)</strong>.</p>
+          
+          <hr>
+          
+          <h3>Ficha Técnica del Diseño Curricular</h3>
+          <ul>
+            <li><strong>Campo Formativo:</strong> Saberes y Pensamiento Científico.</li>
+            <li><strong>Contenido:</strong> Construcción del concepto de número mediante el conteo, la comparación de cantidades, el reconocimiento de la secuencia numérica y la relación entre número y cantidad en situaciones lúdicas.</li>
+            <li><strong>Proceso de Desarrollo de Aprendizaje (PDA):</strong>
+              <ul>
+                <li>Utiliza el conteo para resolver situaciones de su interés.</li>
+                <li>Reconoce y representa cantidades mediante números.</li>
+                <li>Establece relaciones entre número y cantidad.</li>
+                <li>Identifica el orden de la serie numérica.</li>
+                <li>Compara colecciones para determinar dónde hay más, menos o la misma cantidad.</li>
+              </ul>
+            </li>
+            <li><strong>Ejes Articuladores:</strong>
+              <ul>
+                <li><strong>Inclusión:</strong> Diseño con texto mínimo, apoyos visuales y auditivos (instrucciones por voz) y controles fáciles para adaptabilidad motora fina.</li>
+                <li><strong>Pensamiento Crítico:</strong> Resolución de problemas autónoma, autoevaluación guiada sin penalización.</li>
+                <li><strong>Apropiación de las Culturas a través de la Lectura y Escritura:</strong> Relación simbólica de grafías y fomento de vocabulario matemático.</li>
+                <li><strong>Artes y Experiencias Estéticas:</strong> Entornos coloridos fantásticos que estimulan la imaginación artística del estudiante.</li>
+              </ul>
+            </li>
+          </ul>
+
+          <hr>
+
+          <h3>Objetivos de Aprendizaje por Nivel</h3>
+          <ol>
+            <li><strong>Bosque del Conteo (Nivel 1):</strong> Promueve el conteo de colecciones y el reconocimiento visual de los dígitos.</li>
+            <li><strong>Puente de los Números (Nivel 2):</strong> Asocia la correspondencia uno a uno y la relación cantidad-grafía.</li>
+            <li><strong>Escalera Encantada (Nivel 3):</strong> Fomenta la estructuración del orden y la secuencia de la serie numérica.</li>
+            <li><strong>Cueva del Número Perdido (Nivel 4):</strong> Desarrolla el pensamiento lógico-matemático al identificar el elemento faltante en series numéricas.</li>
+            <li><strong>Reino de las Estrellas (Nivel 5):</strong> Introduce las nociones de comparación cuantitativa ("más que", "menos que" e "igual que").</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
